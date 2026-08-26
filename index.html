@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBL Culture Live</title>
+<style>
+  /* ---------------------------------------------------------------
+     Midnight Executive — navy ground, gold signal, ivory type.
+     No external fonts or scripts: everything degrades to system faces.
+  ----------------------------------------------------------------*/
+  :root{
+    --ink:#050F1B;
+    --navy:#0B1E31;
+    --slate:#13314A;
+    --slate-lit:#1B4363;
+    --gold:#C9A227;
+    --gold-lit:#EBC85B;
+    --ivory:#F4F0E6;
+    --muted:#8CA6BE;
+    --danger:#E0654A;
+    --display:"Playfair Display",Georgia,"Times New Roman",serif;
+    --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,"Courier New",monospace;
+    --r:3px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 600px at 50% -10%, #14314B 0%, transparent 60%),
+      var(--ink);
+    color:var(--ivory);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.5;
+    min-height:100vh;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:22px 18px 80px}
+  .wrap.host{max-width:1320px}
+
+  /* type -------------------------------------------------------- */
+  h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:.01em}
+  h1{font-size:clamp(26px,4.2vw,44px);line-height:1.08}
+  h2{font-size:clamp(20px,2.6vw,28px)}
+  h3{font-size:18px}
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--gold);margin:0 0 8px
+  }
+  .lede{color:var(--muted);max-width:62ch}
+  .rule{height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:16px 0 26px}
+
+  /* chrome ------------------------------------------------------ */
+  .topbar{
+    display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;
+    justify-content:space-between;padding-bottom:6px
+  }
+  .badge{
+    font-family:var(--mono);font-size:12px;letter-spacing:.1em;
+    border:1px solid var(--slate-lit);border-radius:var(--r);
+    padding:5px 10px;color:var(--muted);white-space:nowrap
+  }
+  .badge b{color:var(--gold-lit);font-weight:600}
+
+  .card{
+    background:linear-gradient(180deg,var(--navy),#0A1A2B);
+    border:1px solid var(--slate);border-radius:var(--r);
+    padding:18px;margin:0 0 16px
+  }
+  .card.gold{border-color:var(--gold);box-shadow:0 0 0 1px rgba(201,162,39,.18)}
+
+  label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--gold);margin:0 0 7px}
+  textarea,input,select{
+    width:100%;background:#081524;color:var(--ivory);
+    border:1px solid var(--slate-lit);border-radius:var(--r);
+    padding:11px 12px;font-family:var(--body);font-size:15px;line-height:1.45
+  }
+  textarea{min-height:92px;resize:vertical}
+  textarea:focus,input:focus,select:focus,button:focus-visible{
+    outline:2px solid var(--gold-lit);outline-offset:2px;border-color:var(--gold)
+  }
+  select option{background:#081524}
+
+  button{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    background:var(--gold);color:#10202F;border:1px solid var(--gold);
+    border-radius:var(--r);padding:10px 16px;cursor:pointer;font-weight:600
+  }
+  button:hover{background:var(--gold-lit)}
+  button.ghost{background:transparent;color:var(--gold-lit)}
+  button.ghost:hover{background:rgba(201,162,39,.12)}
+  button.quiet{background:transparent;color:var(--muted);border-color:var(--slate-lit)}
+  button.quiet:hover{color:var(--ivory);border-color:var(--muted)}
+  button[disabled]{opacity:.45;cursor:not-allowed}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid2{display:grid;grid-template-columns:1.35fr .65fr;gap:18px}
+  @media(max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+
+  .note{font-size:13px;color:var(--muted);margin-top:8px}
+  .done-stamp{
+    font-family:var(--mono);font-size:12px;letter-spacing:.12em;
+    color:var(--gold-lit);text-transform:uppercase
+  }
+
+  /* feed -------------------------------------------------------- */
+  .item{
+    border:1px solid var(--slate);border-left:3px solid var(--slate-lit);
+    border-radius:var(--r);padding:14px;margin-bottom:12px;background:#0A1B2C
+  }
+  .item.orphan{border-left-color:var(--gold);background:#0F2437}
+  .item .who{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);
+    text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .item .who .tag{color:var(--gold-lit)}
+  .item p{margin:8px 0 0;font-size:15.5px}
+  .flag{
+    display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+    text-transform:uppercase;color:#10202F;background:var(--gold);
+    padding:2px 7px;border-radius:2px;margin-bottom:6px
+  }
+  .replies{margin:12px 0 0;padding:10px 0 0;border-top:1px dashed var(--slate-lit)}
+  .reply{display:flex;gap:10px;align-items:flex-start;padding:7px 0}
+  .reply p{margin:0;font-size:14.5px;color:#DCE6F0}
+  .reply .rwho{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+    color:var(--muted);text-transform:uppercase;display:block;margin-bottom:2px}
+  .steal{
+    background:transparent;border:1px solid var(--slate-lit);color:var(--muted);
+    padding:5px 9px;font-size:10.5px;letter-spacing:.1em;white-space:nowrap
+  }
+  .steal:hover{color:var(--gold-lit);border-color:var(--gold)}
+  .steal.on{color:#10202F;background:var(--gold);border-color:var(--gold)}
+
+  .empty{
+    border:1px dashed var(--slate-lit);border-radius:var(--r);
+    padding:22px;text-align:center;color:var(--muted);font-size:14px
+  }
+
+  /* host -------------------------------------------------------- */
+  .stat{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end}
+  .stat .n{font-family:var(--display);font-size:42px;line-height:1;color:var(--gold-lit)}
+  .stat .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .timer{font-family:var(--mono);font-size:40px;color:var(--ivory);letter-spacing:.04em}
+  .timer.low{color:var(--danger)}
+  .board{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:1000px){.board{grid-template-columns:1fr}}
+  .lb{width:100%;border-collapse:collapse;font-size:14px}
+  .lb td{padding:7px 4px;border-bottom:1px solid var(--slate)}
+  .lb td:first-child{font-family:var(--mono);color:var(--gold);width:34px}
+  .lb td:last-child{text-align:right;font-family:var(--mono);color:var(--gold-lit)}
+  .joinurl{
+    font-family:var(--mono);font-size:clamp(15px,2vw,22px);color:var(--gold-lit);
+    word-break:break-all;background:#081524;border:1px solid var(--slate-lit);
+    border-radius:var(--r);padding:12px 14px;margin-top:10px
+  }
+  .ticker{max-height:330px;overflow:auto}
+  .ticker .item{margin-bottom:8px;padding:10px}
+  .ticker .item p{font-size:14px}
+
+  svg .node-hit{transition:r .5s ease}
+  svg text{font-family:var(--mono);fill:var(--muted)}
+  svg text.lit{fill:var(--gold-lit)}
+  svg text.core{font-family:var(--display);fill:var(--ivory)}
+
+  .toast{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:24px;
+    background:var(--gold);color:#10202F;font-family:var(--mono);font-size:12px;
+    letter-spacing:.12em;text-transform:uppercase;padding:11px 18px;border-radius:var(--r);
+    box-shadow:0 8px 30px rgba(0,0,0,.5);z-index:50
+  }
+  .hidden{display:none !important}
+  @media(prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<div id="app" class="wrap"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* ===========================================================================
+   1. CONFIG — paste your Apps Script Web App URL between the quotes.
+      It looks like: https://script.google.com/macros/s/AKfy..../exec
+=========================================================================== */
+var API_URL = "https://script.google.com/macros/s/AKfycbx5dydCkRHKKEzm8qmv3-cDYC8Au1Lmjy9paNyBSxUTx63R0PT5ljknBnbN4j1Dzg/exec";
+
+/* Host view: add ?host=1 to the address. You will be asked for the host code
+   set in Code.gs (default: bridge). */
+
+/* =========================================================================== */
+
+var ELEMENTS = [
+  "Challenging Problem or Question",
+  "Sustained Inquiry",
+  "Authenticity",
+  "Student Voice and Choice",
+  "Reflection",
+  "Critique and Revision",
+  "Public Product"
+];
+var SHORT = {
+  "Challenging Problem or Question":"Problem",
+  "Sustained Inquiry":"Inquiry",
+  "Authenticity":"Authenticity",
+  "Student Voice and Choice":"Voice",
+  "Reflection":"Reflection",
+  "Critique and Revision":"Critique",
+  "Public Product":"Product"
+};
+
+var PROMPTS = {
+  done:    "What have you done?",
+  worked:  "What has worked for you?",
+  struggle:"What have you struggled with?"
+};
+
+var RANKS = ["Ensign","Lieutenant","Commander","Captain","Chief","Cadet","Specialist","Navigator"];
+var NOUNS = ["Vega","Orion","Rigel","Lyra","Altair","Nova","Pallas","Kepler","Halley","Antares",
+             "Cassini","Draco","Perseus","Titan","Europa","Calypso","Sirius","Mira"];
+
+/* ---------------------------------------------------------------------------
+   Storage — wrapped so a blocked or sandboxed browser degrades instead of
+   throwing. If storage is unavailable the alias simply lives for the session.
+--------------------------------------------------------------------------- */
+var mem = {};
+function store(k, v){
+  if (arguments.length === 1){
+    try { var x = window.localStorage.getItem(k); return x === null ? mem[k] : x; }
+    catch(e){ return mem[k]; }
+  }
+  mem[k] = v;
+  try { window.localStorage.setItem(k, v); } catch(e){}
+  return v;
+}
+
+/* ---------------------------------------------------------------------------
+   Network. GET uses JSONP (no CORS negotiation at all). POST uses text/plain
+   so the browser skips the preflight; if the response is unreadable the write
+   has still landed and the next poll will show it.
+--------------------------------------------------------------------------- */
+var jsonpSeq = 0;
+function apiGet(cb){
+  if (!/^https:\/\/script\.google\.com/.test(API_URL)) { cb(null); return; }
+  var name = "__pbl" + (++jsonpSeq);
+  var s = document.createElement("script");
+  var done = false;
+  window[name] = function(data){ done = true; cleanup(); cb(data); };
+  function cleanup(){
+    try { delete window[name]; } catch(e){ window[name] = undefined; }
+    if (s.parentNode) s.parentNode.removeChild(s);
+  }
+  s.onerror = function(){ if(!done){ cleanup(); cb(null); } };
+  s.src = API_URL + "?action=state&callback=" + name + "&t=" + Date.now();
+  document.head.appendChild(s);
+  setTimeout(function(){ if(!done){ cleanup(); cb(null); } }, 12000);
+}
+
+function apiPost(body, cb){
+  fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(body)
+  }).then(function(){ if(cb) cb(true); })
+    .catch(function(){ if(cb) cb(true); });   // fire-and-forget; poll confirms
+}
+
+/* ---------------------------------------------------------------------------
+   App state
+--------------------------------------------------------------------------- */
+var S = {
+  me: store("pbl_alias") || "",
+  hostCode: store("pbl_hostcode") || "",
+  isHost: /[?&]host=1/.test(location.search),
+  phase: "lobby",
+  endsAt: 0,
+  posts: [], advice: [], votes: [],
+  loaded: false,
+  offline: false,
+  openForm: null,       // postId whose advice box is open — pauses feed redraw
+  shellKey: "",
+  lastFeed: ""
+};
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.remove("hidden");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ t.classList.add("hidden"); }, 2600);
+}
+function newAlias(){
+  return RANKS[Math.floor(Math.random()*RANKS.length)] + " " +
+         NOUNS[Math.floor(Math.random()*NOUNS.length)] +
+         " " + (10 + Math.floor(Math.random()*89));
+}
+
+/* ---------------------------------------------------------------------------
+   Derived data
+--------------------------------------------------------------------------- */
+function structs(){ return S.posts.filter(function(p){ return p.prompt === "struggle"; }); }
+function adviceFor(postId){
+  return S.advice.filter(function(a){ return String(a.postId) === String(postId); })
+    .sort(function(a,b){ return Number(a.ts) - Number(b.ts); });
+}
+function votesFor(adviceId){
+  return S.votes.filter(function(v){ return String(v.adviceId) === String(adviceId); });
+}
+function myPost(prompt){
+  for (var i=0;i<S.posts.length;i++){
+    if (S.posts[i].alias === S.me && S.posts[i].prompt === prompt) return S.posts[i];
+  }
+  return null;
+}
+function orphans(){
+  return structs().filter(function(p){ return adviceFor(p.id).length === 0; });
+}
+function people(){
+  var set = {};
+  S.posts.forEach(function(p){ set[p.alias] = 1; });
+  S.advice.forEach(function(a){ set[a.alias] = 1; });
+  return Object.keys(set);
+}
+function scores(){
+  var t = {};
+  function add(who, n){ t[who] = (t[who] || 0) + n; }
+  S.posts.forEach(function(p){ add(p.alias, 1); });
+  S.advice.forEach(function(a){
+    add(a.alias, 2);
+    var list = adviceFor(a.postId);
+    if (list.length && String(list[0].id) === String(a.id)) add(a.alias, 3); // first responder
+  });
+  S.votes.forEach(function(v){
+    var a = S.advice.filter(function(x){ return String(x.id) === String(v.adviceId); })[0];
+    if (a) add(a.alias, 1);
+  });
+  return Object.keys(t).map(function(k){ return { alias:k, pts:t[k] }; })
+    .sort(function(a,b){ return b.pts - a.pts; });
+}
+function elementCounts(){
+  var c = {};
+  ELEMENTS.forEach(function(e){ c[e] = 0; });
+  structs().forEach(function(p){ if (c.hasOwnProperty(p.element)) c[p.element]++; });
+  return c;
+}
+
+/* ---------------------------------------------------------------------------
+   Polling
+--------------------------------------------------------------------------- */
+function poll(){
+  apiGet(function(data){
+    if (!data || !data.ok){
+      S.offline = true;
+      if (!S.loaded) render();
+      return;
+    }
+    S.offline = false; S.loaded = true;
+    S.posts = data.posts || [];
+    S.advice = data.advice || [];
+    S.votes = data.votes || [];
+    S.phase = (data.state && data.state.phase) || "lobby";
+    S.endsAt = (data.state && Number(data.state.endsAt)) || 0;
+    render();
+  });
+}
+setInterval(poll, 2500);
+setInterval(tickTimer, 1000);
+
+/* ---------------------------------------------------------------------------
+   Timer
+--------------------------------------------------------------------------- */
+function timeLeft(){
+  if (!S.endsAt) return null;
+  return Math.max(0, Math.round((S.endsAt - Date.now())/1000));
+}
+function fmt(secs){
+  var m = Math.floor(secs/60), s = secs % 60;
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+function tickTimer(){
+  var el = document.getElementById("clock");
+  if (!el) return;
+  var t = timeLeft();
+  if (t === null){ el.textContent = "--:--"; el.className = "timer"; return; }
+  el.textContent = fmt(t);
+  el.className = "timer" + (t <= 30 ? " low" : "");
+}
+
+/* ---------------------------------------------------------------------------
+   Actions
+--------------------------------------------------------------------------- */
+function submitPost(prompt){
+  var text = document.getElementById("t_" + prompt).value.trim();
+  if (!text){ toast("Add a line first"); return; }
+  var element = "";
+  if (prompt === "struggle"){
+    element = document.getElementById("t_element").value;
+    if (!element){ toast("Tag an element"); return; }
+  }
+  var optimistic = { id:"tmp"+Date.now(), ts:Date.now(), alias:S.me,
+                     prompt:prompt, text:text, element:element };
+  S.posts.push(optimistic);
+  apiPost({ action:"post", alias:S.me, prompt:prompt, text:text, element:element });
+  toast("Posted");
+  render();
+  setTimeout(poll, 900);
+}
+
+function openAdvice(postId){ S.openForm = postId; S.lastFeed = ""; render(); }
+function cancelAdvice(){ S.openForm = null; S.lastFeed = ""; render(); }
+
+function submitAdvice(postId){
+  var box = document.getElementById("adv_" + postId);
+  var text = box ? box.value.trim() : "";
+  if (!text){ toast("Write your advice first"); return; }
+  var wasOrphan = adviceFor(postId).length === 0;
+  S.advice.push({ id:"tmp"+Date.now(), ts:Date.now(), alias:S.me, postId:postId, text:text });
+  apiPost({ action:"advice", alias:S.me, postId:postId, text:text });
+  S.openForm = null; S.lastFeed = "";
+  toast(wasOrphan ? "First responder — 5 points" : "Advice posted — 2 points");
+  render();
+  setTimeout(poll, 900);
+}
+
+function vote(adviceId){
+  var mine = votesFor(adviceId).some(function(v){ return v.alias === S.me; });
+  if (mine){ toast("Already stolen"); return; }
+  S.votes.push({ adviceId:adviceId, alias:S.me });
+  apiPost({ action:"vote", alias:S.me, adviceId:adviceId });
+  S.lastFeed = "";
+  render();
+  setTimeout(poll, 900);
+}
+
+function setPhase(phase, minutes){
+  var endsAt = minutes ? Date.now() + minutes*60000 : 0;
+  S.phase = phase; S.endsAt = endsAt;
+  apiPost({ action:"phase", code:S.hostCode, phase:phase, endsAt:endsAt });
+  render();
+  setTimeout(poll, 900);
+}
+function resetAll(){
+  if (!confirm("Clear every post, every piece of advice, and all scores?")) return;
+  apiPost({ action:"reset", code:S.hostCode });
+  toast("Board cleared");
+  setTimeout(poll, 1200);
+}
+
+/* ---------------------------------------------------------------------------
+   Render — shell redraws only when the view changes; live regions update
+   every poll so nobody loses what they are typing.
+--------------------------------------------------------------------------- */
+function render(){
+  var app = document.getElementById("app");
+  app.className = "wrap" + (S.isHost ? " host" : "");
+
+  if (!/^https:\/\/script\.google\.com/.test(API_URL)){ renderUnconfigured(app); return; }
+  if (S.isHost && !S.hostCode){ renderHostGate(app); return; }
+  if (!S.isHost && !S.me){ renderJoin(app); return; }
+  if (S.isHost) renderHost(app); else renderPlayer(app);
+}
+
+function renderUnconfigured(app){
+  app.innerHTML =
+    '<p class="eyebrow">Setup needed</p>' +
+    '<h1>Add your Web App address</h1><div class="rule"></div>' +
+    '<div class="card"><p class="lede">Open this file in a text editor and replace ' +
+    '<code>PASTE_YOUR_WEB_APP_URL_HERE</code> near the top of the script with the ' +
+    'Apps Script Web App URL from your Google Sheet. Setup steps are in SETUP.md.</p></div>';
+}
+
+function renderHostGate(app){
+  app.innerHTML =
+    '<p class="eyebrow">Facilitator</p><h1>Host code</h1><div class="rule"></div>' +
+    '<div class="card" style="max-width:420px">' +
+    '<label for="hc">Code from Code.gs</label>' +
+    '<input id="hc" type="password" autocomplete="off">' +
+    '<div class="btnrow" style="margin-top:12px"><button id="hcgo">Open host board</button></div>' +
+    '</div>';
+  document.getElementById("hcgo").onclick = function(){
+    var v = document.getElementById("hc").value.trim();
+    if (!v) return;
+    S.hostCode = store("pbl_hostcode", v);
+    render();
+  };
+}
+
+function renderJoin(app){
+  app.innerHTML =
+    '<p class="eyebrow">AP Summer Institute</p>' +
+    '<h1>Creating a PBL culture</h1><div class="rule"></div>' +
+    '<p class="lede">Two rounds. First you put your own practice on the board — what ' +
+    'you have done, what has worked, what you are still fighting with. Then everyone ' +
+    'switches hats and answers somebody else&rsquo;s struggle.</p>' +
+    '<div class="card" style="max-width:520px;margin-top:20px">' +
+      '<label for="alias">Your name on the board</label>' +
+      '<input id="alias" value="' + esc(newAlias()) + '" autocomplete="off">' +
+      '<p class="note">A crew name is assigned so struggles stay anonymous. ' +
+      'Type over it if you would rather be yourself. Coming back after a refresh? ' +
+      'Enter the exact same name to keep your points.</p>' +
+      '<div class="btnrow" style="margin-top:14px"><button id="go">Take my post</button></div>' +
+    '</div>';
+  document.getElementById("go").onclick = function(){
+    var v = document.getElementById("alias").value.trim();
+    if (!v){ toast("Pick a name"); return; }
+    S.me = store("pbl_alias", v);
+    render(); poll();
+  };
+}
+
+/* ------------------------------ participant ------------------------------ */
+function renderPlayer(app){
+  var mine = scores().filter(function(r){ return r.alias === S.me; })[0];
+  var key = "p|" + S.phase;
+  if (S.shellKey !== key){
+    S.shellKey = key; S.lastFeed = ""; S.r1key = "";
+    app.innerHTML =
+      '<div class="topbar">' +
+        '<div><p class="eyebrow">Creating a PBL culture</p>' +
+        '<h2 id="phaseTitle"></h2></div>' +
+        '<div class="btnrow">' +
+          '<span class="badge">You are <b>' + esc(S.me) + '</b></span>' +
+          '<span class="badge">Points <b id="mypts">0</b></span>' +
+          '<span class="badge">Time <b id="clockmini">--:--</b></span>' +
+        '</div>' +
+      '</div><div class="rule"></div>' +
+      '<div id="body"></div>';
+  }
+  document.getElementById("mypts").textContent = mine ? mine.pts : 0;
+  var t = timeLeft();
+  document.getElementById("clockmini").textContent = t === null ? "--:--" : fmt(t);
+
+  var title = document.getElementById("phaseTitle");
+  var body = document.getElementById("body");
+
+  if (S.phase === "lobby"){
+    title.textContent = "Standing by";
+    body.innerHTML = '<div class="empty">Your facilitator will open round one in a moment. ' +
+      'Keep this tab open.</div>';
+    return;
+  }
+  if (S.phase === "round1"){ title.textContent = "Round one — your practice"; renderRound1(body); return; }
+  if (S.phase === "read"){ title.textContent = "Round one and a half — read the room"; }
+  if (S.phase === "round2"){ title.textContent = "Round two — expert hats"; }
+  if (S.phase === "debrief"){ title.textContent = "Debrief"; }
+  renderFeed(body);
+}
+
+function renderRound1(body){
+  var order = ["done","worked","struggle"];
+  // Redraw only when my own posted set changes, otherwise a poll would wipe
+  // whatever the person is halfway through typing.
+  var key = order.map(function(p){ return myPost(p) ? "1" : "0"; }).join("");
+  if (S.r1key === key) return;
+  S.r1key = key;
+  var html = '<div class="grid3">';
+  order.forEach(function(p){
+    var existing = myPost(p);
+    html += '<div class="card' + (p === "struggle" ? " gold" : "") + '">';
+    html += '<label>' + esc(PROMPTS[p]) + '</label>';
+    if (existing){
+      html += '<p style="margin:0 0 10px">' + esc(existing.text) + '</p>';
+      if (existing.element) html += '<span class="flag">' + esc(SHORT[existing.element] || existing.element) + '</span><br>';
+      html += '<span class="done-stamp">On the board</span>';
+    } else {
+      html += '<textarea id="t_' + p + '" placeholder="' +
+        (p === "struggle" ? "The part of PBL you dread. Be specific."
+         : p === "worked" ? "One move that actually landed with students."
+         : "A project, a routine, a first attempt.") + '"></textarea>';
+      if (p === "struggle"){
+        html += '<div style="margin-top:10px"><label for="t_element">Which element does it live in?</label>' +
+          '<select id="t_element"><option value="">Choose one</option>';
+        ELEMENTS.forEach(function(e){ html += '<option value="' + esc(e) + '">' + esc(e) + '</option>'; });
+        html += '</select></div>';
+      }
+      html += '<div class="btnrow" style="margin-top:12px">' +
+        '<button data-post="' + p + '">Put it on the board</button></div>';
+    }
+    html += '</div>';
+  });
+  html += '</div>';
+
+  var n = order.filter(function(p){ return !!myPost(p); }).length;
+  html += '<p class="note">' + n + ' of 3 posted. One point each. The struggle you post ' +
+          'is the one somebody else will answer in round two.</p>';
+  body.innerHTML = html;
+  Array.prototype.forEach.call(body.querySelectorAll("button[data-post]"), function(b){
+    b.onclick = function(){ submitPost(b.getAttribute("data-post")); };
+  });
+}
+
+function renderFeed(body){
+  var reading = S.phase === "read";
+  var open = S.phase === "round2" || S.phase === "debrief";
+  var list = structs().slice().sort(function(a,b){
+    var ao = adviceFor(a.id).length === 0 ? 0 : 1;
+    var bo = adviceFor(b.id).length === 0 ? 0 : 1;
+    if (ao !== bo) return ao - bo;                 // unanswered first
+    return Number(b.ts) - Number(a.ts);
+  });
+
+  var html = '';
+  if (reading){
+    html += '<div class="card"><p class="lede" style="margin:0">Read before you write. ' +
+      'Two minutes, no typing — find the struggle you already know how to fix.</p></div>';
+  } else if (open){
+    html += '<div class="card gold"><p class="lede" style="margin:0">Hats on. Answer at ' +
+      'least two struggles. Gold ones have nobody on them yet and are worth five points ' +
+      'instead of two.</p></div>';
+  }
+
+  html += '<div class="grid2"><div>';
+  if (!list.length){
+    html += '<div class="empty">No struggles on the board yet.</div>';
+  }
+  list.forEach(function(p){
+    var reps = adviceFor(p.id);
+    var isOrphan = reps.length === 0;
+    var isMine = p.alias === S.me;
+    html += '<div class="item' + (isOrphan ? " orphan" : "") + '">';
+    if (isOrphan && open) html += '<span class="flag">Nobody on this yet — 5 pts</span><br>';
+    html += '<div class="who"><span>' + esc(isMine ? "Your struggle" : "Anonymous") + '</span>' +
+            '<span class="tag">' + esc(SHORT[p.element] || p.element || "Untagged") + '</span></div>';
+    html += '<p>' + esc(p.text) + '</p>';
+
+    if (reps.length){
+      html += '<div class="replies">';
+      reps.forEach(function(a){
+        var vs = votesFor(a.id);
+        var mineVote = vs.some(function(v){ return v.alias === S.me; });
+        html += '<div class="reply"><div style="flex:1">' +
+          '<span class="rwho">' + esc(a.alias) + '</span><p>' + esc(a.text) + '</p></div>' +
+          (open ? '<button class="steal' + (mineVote ? " on" : "") + '" data-vote="' + esc(a.id) + '">' +
+            (vs.length ? vs.length + " " : "") + "I'd steal that</button>" : '') +
+          '</div>';
+      });
+      html += '</div>';
+    }
+
+    if (open && !isMine){
+      if (S.openForm === p.id){
+        html += '<div style="margin-top:12px">' +
+          '<label for="adv_' + esc(p.id) + '">Your advice</label>' +
+          '<textarea id="adv_' + esc(p.id) + '" placeholder="What you actually do about this."></textarea>' +
+          '<div class="btnrow" style="margin-top:10px">' +
+          '<button data-send="' + esc(p.id) + '">Send advice</button>' +
+          '<button class="quiet" data-cancel="1">Cancel</button></div></div>';
+      } else {
+        html += '<div class="btnrow" style="margin-top:12px">' +
+          '<button class="ghost" data-open="' + esc(p.id) + '">I can help with this</button></div>';
+      }
+    }
+    html += '</div>';
+  });
+  html += '</div><div>';
+
+  html += '<div class="card"><label>What is working in this room</label>';
+  var wins = S.posts.filter(function(p){ return p.prompt === "worked"; }).slice(-8).reverse();
+  if (!wins.length) html += '<p class="note" style="margin:0">Nothing posted yet.</p>';
+  wins.forEach(function(w){ html += '<div class="item" style="margin-bottom:8px;padding:10px">' +
+    '<p style="font-size:14px;margin:0">' + esc(w.text) + '</p></div>'; });
+  html += '</div>';
+
+  if (open){
+    html += '<div class="card"><label>Still unanswered</label><div class="stat">' +
+      '<div><div class="n">' + orphans().length + '</div><div class="k">struggles</div></div>' +
+      '</div><p class="note">The room is not done until this reads zero.</p></div>';
+  }
+  html += '</div></div>';
+
+  if (S.openForm && S.lastFeed) return;    // never redraw over an open textarea
+  if (html === S.lastFeed) return;
+  S.lastFeed = html;
+  body.innerHTML = html;
+
+  Array.prototype.forEach.call(body.querySelectorAll("[data-open]"), function(b){
+    b.onclick = function(){ openAdvice(b.getAttribute("data-open")); };
+  });
+  Array.prototype.forEach.call(body.querySelectorAll("[data-send]"), function(b){
+    b.onclick = function(){ submitAdvice(b.getAttribute("data-send")); };
+  });
+  Array.prototype.forEach.call(body.querySelectorAll("[data-cancel]"), function(b){
+    b.onclick = cancelAdvice;
+  });
+  Array.prototype.forEach.call(body.querySelectorAll("[data-vote]"), function(b){
+    b.onclick = function(){ vote(b.getAttribute("data-vote")); };
+  });
+  var openBox = S.openForm && document.getElementById("adv_" + S.openForm);
+  if (openBox) openBox.focus();
+}
+
+/* --------------------------------- host --------------------------------- */
+function ring(){
+  var counts = elementCounts();
+  var max = Math.max.apply(null, ELEMENTS.map(function(e){ return counts[e]; }).concat([1]));
+  var cx = 210, cy = 200, R = 132;
+  var out = '<svg viewBox="0 0 420 400" width="100%" height="auto" role="img" ' +
+            'aria-label="Struggles tagged to each of the seven design elements">';
+  out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" ' +
+         'stroke="#1B4363" stroke-width="1"/>';
+  out += '<text class="core" x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" ' +
+         'font-size="15">AP Content</text>';
+  out += '<text class="core" x="' + cx + '" y="' + (cy + 15) + '" text-anchor="middle" ' +
+         'font-size="15">and Skills</text>';
+  ELEMENTS.forEach(function(e, i){
+    var ang = (-90 + i * (360/7)) * Math.PI/180;
+    var x = cx + R*Math.cos(ang), y = cy + R*Math.sin(ang);
+    var c = counts[e];
+    var r = 9 + (c/max)*17;
+    var lit = c > 0;
+    out += '<circle class="node-hit" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' +
+           r.toFixed(1) + '" fill="' + (lit ? "#C9A227" : "#12304A") + '" ' +
+           'stroke="' + (lit ? "#EBC85B" : "#1B4363") + '" stroke-width="1.5" ' +
+           (lit ? 'opacity="' + (0.45 + 0.55*(c/max)).toFixed(2) + '"' : '') + '/>';
+    if (c > 0){
+      out += '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="middle" ' +
+             'font-size="12" fill="#0B1E31" font-weight="700">' + c + '</text>';
+    }
+    var lx = cx + (R + 42)*Math.cos(ang), ly = cy + (R + 42)*Math.sin(ang);
+    var anchor = Math.abs(lx - cx) < 12 ? "middle" : (lx > cx ? "start" : "end");
+    out += '<text class="' + (lit ? "lit" : "") + '" x="' + lx.toFixed(1) + '" y="' +
+           (ly + 4).toFixed(1) + '" text-anchor="' + anchor + '" font-size="10.5" ' +
+           'letter-spacing="1.4">' + esc((SHORT[e] || e).toUpperCase()) + '</text>';
+  });
+  out += '</svg>';
+  return out;
+}
+
+function renderHost(app){
+  var joinUrl = location.href.split("?")[0];
+  if (S.shellKey !== "host"){
+    S.shellKey = "host";
+    app.innerHTML =
+      '<div class="topbar"><div><p class="eyebrow">Facilitator board</p>' +
+      '<h1>Creating a PBL culture</h1></div>' +
+      '<div style="text-align:right"><div id="clock" class="timer">--:--</div>' +
+      '<div class="k" style="font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;' +
+      'text-transform:uppercase;color:var(--muted)">on the clock</div></div></div>' +
+      '<div class="rule"></div>' +
+      '<div class="card"><div class="btnrow">' +
+        '<button data-ph="round1" data-min="5">Open round one · 5 min</button>' +
+        '<button data-ph="read" data-min="2" class="ghost">Read the room · 2 min</button>' +
+        '<button data-ph="round2" data-min="6">Hats on · 6 min</button>' +
+        '<button data-ph="debrief" data-min="0" class="ghost">Debrief</button>' +
+        '<button class="quiet" id="reset">Clear board</button>' +
+      '</div>' +
+      '<div class="joinurl">' + esc(joinUrl) + '</div>' +
+      '<p class="note">Paste that address in Zoom chat. Participants need nothing else.</p></div>' +
+      '<div id="hostbody"></div>';
+    Array.prototype.forEach.call(app.querySelectorAll("[data-ph]"), function(b){
+      b.onclick = function(){
+        setPhase(b.getAttribute("data-ph"), Number(b.getAttribute("data-min")));
+      };
+    });
+    document.getElementById("reset").onclick = resetAll;
+  }
+
+  var body = document.getElementById("hostbody");
+  var sc = scores();
+  var html = '';
+
+  html += '<div class="card"><div class="stat">' +
+    '<div><div class="n">' + people().length + '</div><div class="k">on the board</div></div>' +
+    '<div><div class="n">' + S.posts.length + '</div><div class="k">posts</div></div>' +
+    '<div><div class="n">' + structs().length + '</div><div class="k">struggles</div></div>' +
+    '<div><div class="n">' + S.advice.length + '</div><div class="k">pieces of advice</div></div>' +
+    '<div><div class="n" style="color:' + (orphans().length ? "var(--danger)" : "var(--gold-lit)") +
+      '">' + orphans().length + '</div><div class="k">unanswered</div></div>' +
+    '<div><div class="k" style="margin-bottom:4px">phase</div>' +
+      '<div style="font-family:var(--mono);color:var(--ivory)">' + esc(S.phase) + '</div></div>' +
+    '</div></div>';
+
+  html += '<div class="board">';
+
+  html += '<div class="card"><label>Where the struggles live</label>' + ring() +
+    '<p class="note">Node size is how many people named that element. ' +
+    'The biggest one is your debrief.</p></div>';
+
+  html += '<div>';
+  html += '<div class="card"><label>Leaderboard</label><table class="lb">';
+  if (!sc.length) html += '<tr><td colspan="3" style="color:var(--muted)">Nothing yet.</td></tr>';
+  sc.slice(0,12).forEach(function(r,i){
+    html += '<tr><td>' + (i+1) + '</td><td>' + esc(r.alias) + '</td><td>' + r.pts + '</td></tr>';
+  });
+  html += '</table><p class="note">1 pt a post · 2 pts advice · 5 pts first on an unanswered struggle · ' +
+          '1 pt each time somebody steals your advice.</p></div>';
+
+  html += '<div class="card"><label>Most stolen advice</label>';
+  var top = S.advice.map(function(a){ return { a:a, v:votesFor(a.id).length }; })
+    .filter(function(x){ return x.v > 0; })
+    .sort(function(x,y){ return y.v - x.v; }).slice(0,3);
+  if (!top.length) html += '<p class="note" style="margin:0">Nothing stolen yet.</p>';
+  top.forEach(function(x){
+    html += '<div class="item" style="padding:10px;margin-bottom:8px">' +
+      '<div class="who"><span>' + esc(x.a.alias) + '</span><span class="tag">' + x.v + ' steals</span></div>' +
+      '<p style="font-size:14px">' + esc(x.a.text) + '</p></div>';
+  });
+  html += '</div></div>';
+
+  html += '</div>';
+
+  html += '<div class="card"><label>Coming in live</label><div class="ticker">';
+  var recent = S.posts.slice().sort(function(a,b){ return Number(b.ts) - Number(a.ts); }).slice(0,14);
+  if (!recent.length) html += '<div class="empty">Waiting on the room.</div>';
+  recent.forEach(function(p){
+    html += '<div class="item' + (p.prompt === "struggle" ? " orphan" : "") + '">' +
+      '<div class="who"><span>' + esc(PROMPTS[p.prompt] || p.prompt) + '</span>' +
+      '<span class="tag">' + esc(p.element ? (SHORT[p.element] || p.element) : "") + '</span></div>' +
+      '<p>' + esc(p.text) + '</p></div>';
+  });
+  html += '</div></div>';
+
+  if (html !== S.lastFeed){ S.lastFeed = html; body.innerHTML = html; }
+  tickTimer();
+}
+
+/* --------------------------------- boot --------------------------------- */
+render();
+poll();
+</script>
+</body>
+</html>
